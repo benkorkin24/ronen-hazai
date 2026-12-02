@@ -1037,14 +1037,16 @@ function openMulti() {
   if (!$("multiQ").disabled) $("multiQ").focus();
 }
 
-function exportMulti() {
-  if (!multi.length) return;
-  if (!window.XLSX) { multiMsg("רכיב הייצוא לאקסל עוד לא נטען. נסו שוב בעוד רגע.", true); return; }
+function exportMulti(list, say) {
+  list = Array.isArray(list) ? list : multi;
+  say = say || multiMsg;
+  if (!list.length) return;
+  if (!window.XLSX) { say("רכיב הייצוא לאקסל עוד לא נטען. נסו שוב בעוד רגע.", true); return; }
   const title = fileTitle();
   const head = ["מקום", "רמת סיכון", ...DAY_HEAD, "התרעות רשמיות פעילות"];
   const rows = [
     [title],
-    ["מקומות", multi.length],
+    ["מקומות", list.length],
     ["עדכון אחרון של הנתונים", DB.updated],
     ["מקור", DB.source],
     [],
@@ -1055,7 +1057,7 @@ function exportMulti() {
   const headRow = rows.length - 1, legendRow = rows.indexOf(LEGEND[0]);
   const alertRows = [["מקום", "סוג", "פירוט", "פעולה נדרשת"]];
   const chartAreas = [];
-  for (const m of multi) {
+  for (const m of list) {
     const days = Object.entries(m.loc.d).sort(([a], [b]) => a.localeCompare(b)).slice(0, DAYS);
     const alerts = officialAlerts(m.loc);
     const notes = excelNotes(days);
@@ -1086,12 +1088,22 @@ function exportMulti() {
   XLSX.utils.book_append_sheet(wb, ws, "תחזית אחודה");
   XLSX.utils.book_append_sheet(wb, ws2, "התרעות ובטיחות");
   const chart = addChartSheet(wb, chartAreas);
-  const count = multi.length === 1 ? "מקום אחד" : `${multi.length} מקומות`;
+  const count = list.length === 1 ? "מקום אחד" : `${list.length} מקומות`;
   saveWorkbook(wb, title, chart).then((how) => {
-    if (how === "shared") multiMsg(`הקובץ האחוד מוכן, עם ${count}. כדי לשמור בטלפון בחרו "שמירה בקבצים".`);
-    else if (how === "downloaded") multiMsg(`הקובץ האחוד ירד לתיקיית ההורדות, עם ${count}.`);
-    else multiMsg("השמירה בוטלה. אפשר ללחוץ שוב על הורדת הקובץ.");
+    if (how === "shared") say(`הקובץ האחוד מוכן, עם ${count}. כדי לשמור בטלפון בחרו "שמירה בקבצים".`);
+    else if (how === "downloaded") say(`הקובץ האחוד ירד לתיקיית ההורדות, עם ${count}.`);
+    else say("השמירה בוטלה. אפשר ללחוץ שוב על הורדת הקובץ.");
   });
+}
+
+// One tap: every numbered place in codes.js (200–219) in one unified file.
+function exportAllCodes() {
+  if (!DB) { setStatus("הנתונים עוד נטענים. נסו שוב בעוד רגע.", true); return; }
+  const list = [];
+  for (const k of Object.keys(CODES).sort()) {
+    try { list.push(fromPoint(matchCode(k))); } catch (e) { console.warn(k, e.message); }
+  }
+  exportMulti(list, setStatus);
 }
 
 /* ---------- geolocation ---------- */
@@ -1123,7 +1135,8 @@ async function boot() {
   $("exportBtn").addEventListener("click", exportExcel);
   $("multiBtn").addEventListener("click", openMulti);
   $("multiForm").addEventListener("submit", (e) => { e.preventDefault(); addMulti($("multiQ").value); });
-  $("multiExport").addEventListener("click", exportMulti);
+  $("multiExport").addEventListener("click", () => exportMulti());
+  $("allBtn").addEventListener("click", exportAllCodes);
   $("locBtn").addEventListener("click", useMyLocation);
 
   setStatus("טוען נתונים מהשירות המטאורולוגי…");

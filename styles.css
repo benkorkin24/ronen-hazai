@@ -172,6 +172,11 @@ body {
 .btn-excel:hover { background: #EAF4EE; }
 .btn-excel:disabled { opacity: .45; cursor: not-allowed; background: #fff; }
 .head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.quick { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 22px; }
+.quick .btn { height: 48px; text-decoration: none; }
+.quick-all small { font-weight: 500; font-size: 13px; opacity: .8; }
+.quick-simple { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.45); backdrop-filter: blur(6px); }
+.quick-simple:hover { background: rgba(255,255,255,.18); }
 
 /* ---------- unified export dialog ---------- */
 .multi {
@@ -363,6 +368,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 64px var(--gutter) 40px; }
   .search .btn-ghost span { display: none; }
   .gallery { grid-template-columns: 1fr; }
   .head-actions { width: 100%; }
+  .quick .btn { flex: 1 1 100%; justify-content: center; }
   .head-actions .btn-excel { flex: 1 1 140px; justify-content: center; padding: 0 12px; }
   .multi-foot .btn-excel { width: 100%; justify-content: center; }
 

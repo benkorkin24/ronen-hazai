@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>קריאה פשוטה – רונן החזאי</title>
+<meta name="description" content="מעלים את קובץ האקסל של רונן החזאי, בוחרים אתרים, ומקבלים תמונת מצב פשוטה וגרפית">
+<meta name="theme-color" content="#1B2229">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="simple.css">
+</head>
+<body class="simple">
+
+<header class="s-top">
+  <a class="s-back" href="./">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    רונן החזאי
+  </a>
+  <h1>קריאה פשוטה של קובץ אקסל</h1>
+  <p class="s-lead">מעלים את קובץ האקסל של רונן החזאי, כותבים אילו אתרים מעניינים אתכם, ומקבלים רק את מה שחשוב לכל אתר, במילים פשוטות.</p>
+</header>
+
+<main class="s-main">
+  <section class="s-drop" id="drop">
+    <input type="file" id="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="sr-only">
+    <label for="file" class="s-drop-in">
+      <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 18v-7M10 14l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <strong>בחירת קובץ אקסל</strong>
+      <span>קובץ אחוד או קובץ של מקום אחד. בטלפון הקובץ נמצא בדרך כלל ב"קבצים" או ב"הורדות".</span>
+    </label>
+    <p class="s-note">הקובץ נקרא בטלפון עצמו ולא נשלח לשום מקום.</p>
+  </section>
+
+  <p class="s-status" id="status" role="status"></p>
+
+  <section id="view" hidden>
+    <div class="s-file" id="fileInfo"></div>
+
+    <form class="s-pick" id="pickForm" autocomplete="off">
+      <label for="pickQ">אילו אתרים מעניינים אתכם?</label>
+      <div class="s-pick-row">
+        <input id="pickQ" type="text" inputmode="text" placeholder="למשל: 200, 205, 212 או 200-210" enterkeyhint="done">
+        <button type="submit" class="btn btn-primary">הצגה</button>
+        <button type="button" class="btn btn-ghost" id="pickAll">הכל</button>
+      </div>
+      <div class="s-chips" id="chips" role="group" aria-label="אתרים בקובץ"></div>
+    </form>
+
+    <section class="s-sum" id="summary" aria-label="תמונת מצב כללית"></section>
+
+    <section class="s-grid-wrap" aria-label="מפת מצב לפי ימים">
+      <h2 class="s-h2">מבט מהיר: 5 ימים לכל אתר</h2>
+      <div class="s-legend">
+        <span><i class="k-hot"></i>חם: מעל 30°</span>
+        <span><i class="k-cold"></i>קר: מתחת ל-15°</span>
+        <span><i class="k-ok"></i>רגיל</span>
+        <span><i class="k-rain"></i>תווית צהובה: סיכוי לגשם</span>
+        <span>בכל משבצת: מקסימום ומתחת מינימום</span>
+      </div>
+      <div class="s-grid" id="grid"></div>
+    </section>
+
+    <section id="cards" class="s-cards"></section>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><a href="./">חזרה לתחזית</a> · <a href="landing.html">על רונן החזאי</a></p>
+  <p>הקריאה הפשוטה מסכמת את הקובץ שהועלה. בכל מצב חירום יש לפעול לפי הנחיות פיקוד העורף והרשויות.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script src="simple.js"></script>
+</body>
+</html>
